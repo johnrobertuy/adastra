@@ -1,0 +1,123 @@
+table DimOutage
+	lineageTag: bf9793e0-2652-4b66-9dca-1b299c467087
+
+	column OutageKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 63b0401e-b0ca-430b-a293-9c46d7115203
+		summarizeBy: none
+		sourceColumn: OutageKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutageLabel
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(100)
+		lineageTag: 964883e3-da90-465c-bac7-7a9330d41d6b
+		summarizeBy: none
+		sourceColumn: OutageLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutageName
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: 35c93933-bdc1-4c9d-a1bf-6f98782abdf6
+		summarizeBy: none
+		sourceColumn: OutageName
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutageDescription
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(200)
+		lineageTag: bf0d67bb-76ba-4511-be43-5f59f65229fc
+		summarizeBy: none
+		sourceColumn: OutageDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutageType
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: 272c9f9f-eb83-4671-b281-0b3e5e07113c
+		summarizeBy: none
+		sourceColumn: OutageType
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutageTypeDescription
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(200)
+		lineageTag: eae29ba0-bf44-4878-861a-3cfe1d67235a
+		summarizeBy: none
+		sourceColumn: OutageTypeDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutageSubType
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: 2860a379-734a-4ab5-a1ff-fa513fcb3f1e
+		summarizeBy: none
+		sourceColumn: OutageSubType
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutageSubTypeDescription
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(200)
+		lineageTag: c09563a8-e4d8-41db-84d0-08ebb2299325
+		summarizeBy: none
+		sourceColumn: OutageSubTypeDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETLLoadID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e418a6ae-9a91-468a-b644-71c055bf5c71
+		summarizeBy: none
+		sourceColumn: ETLLoadID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: c250dd4a-3165-443f-8c5e-f4a1a59b1293
+		summarizeBy: none
+		sourceColumn: LoadDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdateDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 76cea170-0351-4d51-b960-2633b9fbcf22
+		summarizeBy: none
+		sourceColumn: UpdateDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimOutage = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_DimOutage = Source{[Schema="dbo",Item="DimOutage"]}[Data]
+				in
+				    dbo_DimOutage
+

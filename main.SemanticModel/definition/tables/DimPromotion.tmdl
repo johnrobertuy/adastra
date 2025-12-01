@@ -1,0 +1,150 @@
+table DimPromotion
+	lineageTag: d943b705-9bff-463b-863e-b31f3267b20f
+
+	column PromotionKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 4264eea3-24e7-4b00-9eb5-6972517dc858
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionLabel
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: 16b9beaf-3a98-48a6-aa6d-c7807255b811
+		summarizeBy: none
+		sourceColumn: PromotionLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionName
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: fec30e55-1e96-4f47-acd9-550ee44db9e8
+		summarizeBy: none
+		sourceColumn: PromotionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionDescription
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		lineageTag: 3cdebf30-dbd8-4340-92d1-f8b474bd22d8
+		summarizeBy: none
+		sourceColumn: PromotionDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountPercent
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 48b22ef3-899b-47ca-9dd9-9b25aff601e0
+		summarizeBy: sum
+		sourceColumn: DiscountPercent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PromotionType
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: 61a72fd4-25ac-4bad-944c-1fc5f426ffad
+		summarizeBy: none
+		sourceColumn: PromotionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionCategory
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: 2c395090-437d-4b44-b73c-b1d2f19fd011
+		summarizeBy: none
+		sourceColumn: PromotionCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		isNullable: false
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 8edd62e4-54f2-43d9-b3c6-d57a921f0bce
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 1d9bb340-52e8-428d-b2c6-4d434d2f8798
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b5fafb8b-d89c-4a0c-8677-6a975eaa9e50
+		summarizeBy: sum
+		sourceColumn: MinQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7b103445-36e9-4de3-a800-ebb3315e2c3b
+		summarizeBy: sum
+		sourceColumn: MaxQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETLLoadID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 132dc49d-f9fa-40d6-8a26-80c3358ed2cc
+		summarizeBy: count
+		sourceColumn: ETLLoadID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: a7703be9-867b-422f-b58d-b135cddf2cf5
+		summarizeBy: none
+		sourceColumn: LoadDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdateDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 5fc07563-81e7-4320-a13a-72e532b553fb
+		summarizeBy: none
+		sourceColumn: UpdateDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPromotion = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_DimPromotion = Source{[Schema="dbo",Item="DimPromotion"]}[Data]
+				in
+				    dbo_DimPromotion
+

@@ -1,0 +1,41 @@
+table V_OnlineSalesOrderDetail
+	lineageTag: 7d5ae064-7bae-43ee-83ba-2ded97a4c4ae
+
+	column OrderNumber
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: 7502e5c8-c0e6-4c85-a826-8a7ef12526ad
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNumber
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e73ab0c3-7906-4983-b028-031709a38e3d
+		summarizeBy: sum
+		sourceColumn: LineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		sourceProviderType: nvarchar(500)
+		lineageTag: 6f0bfabc-ddef-437d-8515-ef8970e62daa
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	partition V_OnlineSalesOrderDetail = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_V_OnlineSalesOrderDetail = Source{[Schema="dbo",Item="V_OnlineSalesOrderDetail"]}[Data]
+				in
+				    dbo_V_OnlineSalesOrderDetail
+

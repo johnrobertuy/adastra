@@ -1,0 +1,120 @@
+table DimGeography
+	lineageTag: 9d0f0e3c-72b6-42f8-aa1e-5bd14552b39f
+
+	column GeographyKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b0db3f3b-74c6-476d-bd31-f348716e5363
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GeographyType
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: 342a22cd-fd2d-47c9-9bc9-e5f611ed65fc
+		summarizeBy: none
+		sourceColumn: GeographyType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContinentName
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: 7bdd7bab-b1e3-46b6-aaa3-6d07cd279b39
+		summarizeBy: none
+		sourceColumn: ContinentName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CityName
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: 8f57d7a5-01d8-4a65-8c4d-cc04e459663c
+		summarizeBy: none
+		sourceColumn: CityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateProvinceName
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: d19b1cc7-2ad4-4e8a-a4d6-5135d65a1207
+		summarizeBy: none
+		sourceColumn: StateProvinceName
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegionCountryName
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: 09975538-d5a6-4270-959e-f869dc4dd4db
+		summarizeBy: none
+		sourceColumn: RegionCountryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Geometry
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 92052cdf-7fc0-4234-bdc3-3588ee019a26
+		summarizeBy: none
+		sourceColumn: Geometry
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETLLoadID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: cd9fe69c-8a4e-484c-a106-a0e7fea6c4fa
+		summarizeBy: count
+		sourceColumn: ETLLoadID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 848a62b8-a1b1-4002-9d8d-497fc3b874a8
+		summarizeBy: none
+		sourceColumn: LoadDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdateDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 5f4841e9-6689-46cc-a69f-595ff0b17b3a
+		summarizeBy: none
+		sourceColumn: UpdateDate
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'ContinentName Hierarchy'
+		lineageTag: eb5a9feb-2f90-40a8-b6bc-4718ef6b6670
+
+		level ContinentName
+			lineageTag: 0a8402ac-1933-4182-95c1-19a26b16bd57
+			column: ContinentName
+
+		level RegionCountryName
+			lineageTag: bfdef6f3-1692-4f2d-9b27-27da8738b02b
+			column: RegionCountryName
+
+	partition DimGeography = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_DimGeography = Source{[Schema="dbo",Item="DimGeography"]}[Data]
+				in
+				    dbo_DimGeography
+

@@ -1,0 +1,135 @@
+table DimAccount
+	lineageTag: fb445ada-536d-4575-ae3c-8b72f75978e5
+
+	column AccountKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7b86b63d-c9b0-43ec-ac7d-ded486a6ac51
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentAccountKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e083102d-6025-4cee-bda8-81df2eb16002
+		summarizeBy: none
+		sourceColumn: ParentAccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountLabel
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: 04e94f3c-cda3-4a7b-8d0f-06b2d9da2e8f
+		summarizeBy: none
+		sourceColumn: AccountLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountName
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: 8d8cd8ad-adde-465e-b501-c6d4df98d21b
+		summarizeBy: none
+		sourceColumn: AccountName
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountDescription
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: 68b1c592-5962-438e-a79a-beb0dac9cf4e
+		summarizeBy: none
+		sourceColumn: AccountDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountType
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: ce0c3bcd-c199-4467-a55c-2329469f84a7
+		summarizeBy: none
+		sourceColumn: AccountType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operator
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: a74829a6-c476-4c30-b211-4dc4b698998a
+		summarizeBy: none
+		sourceColumn: Operator
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomMembers
+		dataType: string
+		sourceProviderType: nvarchar(300)
+		lineageTag: bc3d332c-15bd-4b4a-bb73-279288395589
+		summarizeBy: none
+		sourceColumn: CustomMembers
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValueType
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: fdef5d14-2c96-411a-98ae-203ba0d3f325
+		summarizeBy: none
+		sourceColumn: ValueType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomMemberOptions
+		dataType: string
+		sourceProviderType: nvarchar(200)
+		lineageTag: 96fb8ab0-393b-4b30-8495-86ed9194c081
+		summarizeBy: none
+		sourceColumn: CustomMemberOptions
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETLLoadID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9f52b19a-ec2c-44eb-988c-eebfbd060ba9
+		summarizeBy: none
+		sourceColumn: ETLLoadID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: ba821c7b-3957-4327-8e79-303aadffe8f9
+		summarizeBy: none
+		sourceColumn: LoadDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdateDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 1101e889-4a92-4cfe-a86f-a05dd4345641
+		summarizeBy: none
+		sourceColumn: UpdateDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimAccount = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_DimAccount = Source{[Schema="dbo",Item="DimAccount"]}[Data]
+				in
+				    dbo_DimAccount
+

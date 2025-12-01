@@ -1,0 +1,137 @@
+table DimEntity
+	lineageTag: fb9a6a0c-9cba-4d35-8ebc-405bb51217c7
+
+	column EntityKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3d7b7ea8-14c7-414e-821c-8e1c1e49b5b7
+		summarizeBy: none
+		sourceColumn: EntityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EntityLabel
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: 72b1cc91-8f63-4025-b744-3368020f65d6
+		summarizeBy: none
+		sourceColumn: EntityLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentEntityKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 93ea16e2-7c14-4691-9922-33f8ab0a71f5
+		summarizeBy: none
+		sourceColumn: ParentEntityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentEntityLabel
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: b13357a5-5c57-41f1-abfe-aad674ddd6f1
+		summarizeBy: none
+		sourceColumn: ParentEntityLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column EntityName
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: 739627d2-7be8-4677-b744-9fbcf2648f06
+		summarizeBy: none
+		sourceColumn: EntityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column EntityDescription
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: e74dc20f-5869-4385-859c-6b2dd3ead949
+		summarizeBy: none
+		sourceColumn: EntityDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column EntityType
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: e0c37c85-c130-4ebc-b4e8-972c86ba707d
+		summarizeBy: none
+		sourceColumn: EntityType
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: da7c497a-a783-4709-8805-2a3a83e0d0a1
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 17fd0853-fb7e-440d-9465-510175d7460d
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: 58e392f6-e482-4b02-800f-3c831dc9c10d
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETLLoadID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3beaba4e-1e20-4cca-b277-98bd6b25a3e6
+		summarizeBy: none
+		sourceColumn: ETLLoadID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 5c13f258-3b4e-4373-9553-7e6defb7224a
+		summarizeBy: none
+		sourceColumn: LoadDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdateDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 1b9820d4-28c4-488b-b26d-58f1d9d346a1
+		summarizeBy: none
+		sourceColumn: UpdateDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimEntity = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_DimEntity = Source{[Schema="dbo",Item="DimEntity"]}[Data]
+				in
+				    dbo_DimEntity
+

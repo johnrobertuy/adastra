@@ -1,0 +1,193 @@
+table DimMachine
+	lineageTag: 18f2fb4e-c249-4137-9d06-e1ab8e9faf42
+
+	column MachineKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 57dd24c5-5de1-4c24-8c70-efcd223cc511
+		summarizeBy: none
+		sourceColumn: MachineKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineLabel
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: 84eb984a-b3b2-4828-94cc-94a92ebf9081
+		summarizeBy: none
+		sourceColumn: MachineLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: fd9fb6cb-6b74-4e16-9def-d01238eff593
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineType
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: 3f52cf35-e1d4-4c0c-8190-7dae82490010
+		summarizeBy: none
+		sourceColumn: MachineType
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineName
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(100)
+		lineageTag: a0f478f8-e1bb-4547-9814-c0fa990387d2
+		summarizeBy: none
+		sourceColumn: MachineName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineDescription
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(200)
+		lineageTag: c0556701-7240-42ef-a4af-bd58d0d4ed49
+		summarizeBy: none
+		sourceColumn: MachineDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column VendorName
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: 31744c2e-0fa0-4d6e-b585-1ab39c5a4f5e
+		summarizeBy: none
+		sourceColumn: VendorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineOS
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: 63e4eb9c-a919-47c9-8238-0914d59ea093
+		summarizeBy: none
+		sourceColumn: MachineOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineSource
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(100)
+		lineageTag: 65b22b21-d717-4eab-812f-cab6f78acc67
+		summarizeBy: none
+		sourceColumn: MachineSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineHardware
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: 602d35ae-9cff-4ae2-823f-0d6393c2df70
+		summarizeBy: none
+		sourceColumn: MachineHardware
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineSoftware
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(100)
+		lineageTag: d04a93db-1931-4ba2-b4f8-7418913a59f1
+		summarizeBy: none
+		sourceColumn: MachineSoftware
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: 68bf3bf7-b831-4c35-810e-9627aa54b2f9
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServiceStartDate
+		dataType: dateTime
+		isNullable: false
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 54d5a3e9-e165-499f-87a8-ee8abdfa76f4
+		summarizeBy: none
+		sourceColumn: ServiceStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column DecommissionDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: c670511c-9e6f-423a-95b1-5889a577c504
+		summarizeBy: none
+		sourceColumn: DecommissionDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 05a17e77-f981-4536-acd6-4e23d423e4ba
+		summarizeBy: none
+		sourceColumn: LastModifiedDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETLLoadID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 0d5a1850-38ce-4fd3-830e-f5be8d5427f3
+		summarizeBy: count
+		sourceColumn: ETLLoadID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 398973b2-a046-4430-9e4e-8b6496e5adbd
+		summarizeBy: none
+		sourceColumn: LoadDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdateDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 069cb1ca-f499-4a7a-a9c3-94d417f9ca01
+		summarizeBy: none
+		sourceColumn: UpdateDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimMachine = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_DimMachine = Source{[Schema="dbo",Item="DimMachine"]}[Data]
+				in
+				    dbo_DimMachine
+

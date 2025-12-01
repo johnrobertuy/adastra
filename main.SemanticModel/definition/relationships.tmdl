@@ -1,0 +1,258 @@
+relationship d5853600-b1d8-4797-a12e-07ac08532c65
+	fromColumn: DimCustomer.GeographyKey
+	toColumn: DimGeography.GeographyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1c8f8249-d9e0-4161-a7e5-f898bf3400cc
+	fromColumn: DimMachine.StoreKey
+	toColumn: DimStore.StoreKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship a3f1c67e-8c14-49f8-ae2b-9fe4ea928713
+	fromColumn: DimProduct.ProductSubcategoryKey
+	toColumn: DimProductSubcategory.ProductSubcategoryKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 506c46dc-382e-4b9b-a591-9cb7110dcb29
+	fromColumn: DimProductSubcategory.ProductCategoryKey
+	toColumn: DimProductCategory.ProductCategoryKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship bd37005b-7745-4668-a0e4-b75ed1d9910b
+	fromColumn: DimSalesTerritory.GeographyKey
+	toColumn: DimGeography.GeographyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship d658f9fd-01d3-4df5-8ce3-afd9fd1ca3c5
+	fromColumn: DimStore.GeographyKey
+	toColumn: DimGeography.GeographyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship a69ba05f-376c-4924-879d-c6270a5fd009
+	fromColumn: FactExchangeRate.CurrencyKey
+	toColumn: DimCurrency.CurrencyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 74f4b42e-8892-4dea-870f-f91f154a9c42
+	fromColumn: FactExchangeRate.DateKey
+	toColumn: DimDate.Datekey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1c162aa3-1ad6-4fb2-9d3d-008e0ea3a2ce
+	fromColumn: FactInventory.CurrencyKey
+	toColumn: DimCurrency.CurrencyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 56c5a387-0f49-46e7-9a73-70e6f410ba0f
+	fromColumn: FactInventory.DateKey
+	toColumn: DimDate.Datekey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8c814a8b-7e80-4401-b17d-1f9a561d79ba
+	fromColumn: FactInventory.ProductKey
+	toColumn: DimProduct.ProductKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship cc5c85b4-f5c9-48b9-a415-0eb322ca9516
+	fromColumn: FactInventory.StoreKey
+	toColumn: DimStore.StoreKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship c63bfd4d-45e9-4982-a8d2-9aa7576eb648
+	fromColumn: FactITMachine.Datekey
+	toColumn: DimDate.Datekey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 43bf74ab-c38d-4f01-8187-b14caa1de1ef
+	fromColumn: FactITMachine.MachineKey
+	toColumn: DimMachine.MachineKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 595b3428-3997-4ae8-82d0-275c81a9eeb2
+	fromColumn: FactITSLA.DateKey
+	toColumn: DimDate.Datekey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 430d2e05-c3dc-4fed-867a-85fc9b80603c
+	fromColumn: FactITSLA.MachineKey
+	toColumn: DimMachine.MachineKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship faec1795-a8e2-43c3-a046-7e2045985407
+	fromColumn: FactITSLA.OutageKey
+	toColumn: DimOutage.OutageKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2c1e3abc-9b2a-4e74-8ab1-679dcee7cf76
+	isActive: false
+	fromColumn: FactITSLA.StoreKey
+	toColumn: DimStore.StoreKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5f4609a9-d1b4-4c96-816e-cbe892ec6bbb
+	fromColumn: FactOnlineSales.CurrencyKey
+	toColumn: DimCurrency.CurrencyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship c78b4af2-bbd1-4d31-b30a-23d99bc179eb
+	fromColumn: FactOnlineSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship e00e9d89-5f7e-4825-9836-aa80d3201f73
+	fromColumn: FactOnlineSales.DateKey
+	toColumn: DimDate.Datekey
+
+	annotation PBI_IsFromSource = FS
+
+relationship f684ce6d-0993-4900-b92e-8abbe5b486e7
+	fromColumn: FactOnlineSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0aa37aa8-e554-4676-a41c-db6678292d12
+	fromColumn: FactOnlineSales.PromotionKey
+	toColumn: DimPromotion.PromotionKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship dfc825f9-3af4-456e-a1df-04a3888a2d74
+	isActive: false
+	fromColumn: FactOnlineSales.StoreKey
+	toColumn: DimStore.StoreKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship a86a9581-97b0-41ce-99ea-95e4f0aa8de9
+	fromColumn: FactSales.channelKey
+	toColumn: DimChannel.ChannelKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8b733617-81b7-44da-ab71-b2e6a771161f
+	fromColumn: FactSales.CurrencyKey
+	toColumn: DimCurrency.CurrencyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship c56fe487-e53b-4050-b8ba-ddcfdd308ebb
+	fromColumn: FactSales.DateKey
+	toColumn: DimDate.Datekey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5368c1ec-86c3-4866-9583-8f89de6b2b3c
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship baaae83e-82cc-47f8-9c66-4cc4f3972e85
+	fromColumn: FactSales.PromotionKey
+	toColumn: DimPromotion.PromotionKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1e36a273-3908-41e1-b3be-ad432d7944dd
+	fromColumn: FactSales.StoreKey
+	toColumn: DimStore.StoreKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 421cffa3-8927-4c1a-ba52-b64d82f09338
+	fromColumn: FactSalesQuota.ChannelKey
+	toColumn: DimChannel.ChannelKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship bf99f291-de75-4ed6-a69e-50aef99f7a63
+	fromColumn: FactSalesQuota.CurrencyKey
+	toColumn: DimCurrency.CurrencyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7f8824c2-cbe2-4745-9ee8-1b5bbf59ac94
+	fromColumn: FactSalesQuota.DateKey
+	toColumn: DimDate.Datekey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 87e6d9e4-73d4-4b7a-acf6-097cee484e2a
+	fromColumn: FactSalesQuota.ProductKey
+	toColumn: DimProduct.ProductKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship a8c4c346-2e44-45d8-b52d-ada8132b1c47
+	fromColumn: FactSalesQuota.ScenarioKey
+	toColumn: DimScenario.ScenarioKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8dc7f85e-fc46-4728-8645-04b7128949fd
+	fromColumn: FactSalesQuota.StoreKey
+	toColumn: DimStore.StoreKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 179bd068-8177-429c-9617-b8c6d26d1b4e
+	fromColumn: FactStrategyPlan.AccountKey
+	toColumn: DimAccount.AccountKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship d15a05d8-455b-4940-af09-d9b695e602a7
+	fromColumn: FactStrategyPlan.CurrencyKey
+	toColumn: DimCurrency.CurrencyKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship d1427f99-0dd6-4e4f-bfa3-53e58ee8873b
+	fromColumn: FactStrategyPlan.Datekey
+	toColumn: DimDate.Datekey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 697a652c-eab5-4425-b18f-a032b17ce8b6
+	fromColumn: FactStrategyPlan.EntityKey
+	toColumn: DimEntity.EntityKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship bc28ff78-28d2-4f63-a32a-3ec15b99ed3b
+	fromColumn: FactStrategyPlan.ProductCategoryKey
+	toColumn: DimProductCategory.ProductCategoryKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 59440193-ba9a-4980-9c93-8ae718db128f
+	fromColumn: FactStrategyPlan.ScenarioKey
+	toColumn: DimScenario.ScenarioKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship DimEmployee_DimDepartment
+	fromColumn: DimEmployee.DepartmentName
+	toColumn: DimDepartment.DepartmentName
+
