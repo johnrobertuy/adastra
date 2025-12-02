@@ -2,88 +2,70 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.animation import FuncAnimation
 
-def plot_parabola(a, b, c, x_range=(-10, 10), num_points=100):
-    """
-    Generates and displays a plot of a parabola.
 
-    The parabola is defined by the quadratic equation y = ax^2 + bx + c.
+def plot_sine(amplitude=1.0, frequency=1.0, phase=0.0, x_range=(-10, 10), num_points=100):
+    """
+    Generates and displays a plot of a sine curve.
+
+    The sine curve is defined by y = amplitude * sin(2*pi*frequency*x + phase).
 
     Args:
-        a (float): The coefficient of the x^2 term.
-        b (float): The coefficient of the x term.
-        c (float): The constant term.
-        x_range (tuple, optional): A tuple containing the minimum and maximum x-values for the plot.
-                                  Defaults to (-10, 10).
-        num_points (int, optional): The number of points to generate for the plot.
-                                    Defaults to 100.
+        amplitude (float): Peak amplitude of the sine wave.
+        frequency (float): Frequency in cycles per unit of x.
+        phase (float): Phase shift in radians.
+        x_range (tuple, optional): (min_x, max_x). Defaults to (-10, 10).
+        num_points (int, optional): Number of points to generate. Defaults to 100.
     """
-    # Generate an array of x-values. [9]
     x = np.linspace(x_range[0], x_range[1], num_points)
-    
-    # Calculate the corresponding y-values using the quadratic equation. [2]
-    y = a * x**2 + b * x + c
-    
-    # Create the plot.
+    y = amplitude * np.sin(2 * np.pi * frequency * x + phase)
+
     plt.figure(figsize=(8, 6))
-    plt.plot(x, y, label=f'y = {a}x² + {b}x + {c}')
-    
-    # Add a title and labels. [1]
-    plt.title('Parabolic Chart')
+    plt.plot(x, y, label=f'y = {amplitude}·sin(2π·{frequency}x + {phase})')
+    plt.title('Sine Curve')
     plt.xlabel('x-axis')
     plt.ylabel('y-axis')
-    
-    # Add a grid for better readability. [1]
     plt.grid(True)
-    
-    # Add a legend to identify the curve. [1]
     plt.legend()
-    
-    # Display the plot.
     plt.show()
 
-def animate_parabolic_chart(a, b, c, x_range=(-10, 10), num_points=200, interval=50):
+
+def animate_sine_chart(amplitude=1.0, frequency=1.0, phase=0.0, x_range=(-10, 10), num_points=200, interval=50):
     """
-    Generates and displays an animated plot of a parabola with a moving marker.
+    Creates an animated sine curve with a moving marker.
 
     Args:
-        a (float): The coefficient of the x^2 term.
-        b (float): The coefficient of the x term.
-        c (float): The constant term.
-        x_range (tuple, optional): Min and max x-values. Defaults to (-10, 10).
-        num_points (int, optional): Number of points (frames). Defaults to 200.
+        amplitude (float): Peak amplitude of the sine wave.
+        frequency (float): Frequency in cycles per unit of x.
+        phase (float): Phase shift in radians.
+        x_range (tuple, optional): (min_x, max_x). Defaults to (-10, 10).
+        num_points (int, optional): Frames / points. Defaults to 200.
         interval (int, optional): Delay between frames in milliseconds. Defaults to 50.
-    """
-    # Generate data points
-    x = np.linspace(x_range[0], x_range[1], num_points)
-    y = a * x**2 + b * x + c
 
-    # Set up the plot
+    Returns:
+        matplotlib.animation.FuncAnimation: The animation object.
+    """
+    x = np.linspace(x_range[0], x_range[1], num_points)
+    y = amplitude * np.sin(2 * np.pi * frequency * x + phase)
+
     fig, ax = plt.subplots(figsize=(8, 6))
-    ax.plot(x, y, label=f'y = {a}x² + {b}x + {c}')
-    ax.set_title('Animated Parabolic Chart')
+    ax.plot(x, y, label=f'y = {amplitude}·sin(2π·{frequency}x + {phase})')
+    ax.set_title('Animated Sine Curve')
     ax.set_xlabel('x-axis')
     ax.set_ylabel('y-axis')
     ax.grid(True)
     ax.legend()
 
-    # Create the marker that will be animated
-    marker, = ax.plot([], [], 'ro', markersize=8) # 'ro' for red circle
+    marker, = ax.plot([], [], 'ro', markersize=6)
 
-    # Initialization function for the animation
     def init():
         marker.set_data([], [])
         return marker,
 
-    # Update function, called for each frame
     def update(frame):
-        # set_data expects sequences, so we wrap the single coordinates in lists.
         marker.set_data([x[frame]], [y[frame]])
         return marker,
 
-    # Create the animation
-    ani = FuncAnimation(fig, update, frames=len(x),
-                        init_func=init, blit=False, interval=interval)
-    # The function must return the animation object.
+    ani = FuncAnimation(fig, update, frames=len(x), init_func=init, blit=False, interval=interval)
     return ani
 # --- Example Usage ---
 
@@ -99,7 +81,12 @@ def animate_parabolic_chart(a, b, c, x_range=(-10, 10), num_points=200, interval
 # --- Animation Example ---
 # We must store the returned animation object in a variable.
 # If we don't, Python's garbage collector will discard it, and the animation won't play.
-my_animation = animate_parabolic_chart(a=1, b=-2, c=-5, x_range=(-5, 7))
+# Example usage: plot or animate a sine curve
+# Uncomment one of the lines below to run.
 
-# Now, we show the plot.
+# Simple static sine plot
+# plot_sine(amplitude=1.0, frequency=0.5, phase=0.0, x_range=(-5, 7))
+
+# Animated sine curve
+my_animation = animate_sine_chart(amplitude=1.0, frequency=0.25, phase=0.0, x_range=(-5, 7))
 plt.show()
