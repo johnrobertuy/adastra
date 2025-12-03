@@ -1,0 +1,45 @@
+table tbl_Periods
+	lineageTag: a13bf271-f2c0-4402-8e5c-38a38f44ca07
+
+	column Period
+		dataType: string
+		lineageTag: fab1a730-cb52-4f67-9cad-4c9be48535cf
+		summarizeBy: none
+		sourceColumn: Period
+		sortByColumn: Order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: 77deb730-619d-48b5-9383-9709a16aee1b
+		summarizeBy: sum
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Interval
+		dataType: string
+		lineageTag: df745a24-956e-4b6d-9e9d-c498fd33e2b8
+		summarizeBy: none
+		sourceColumn: Interval
+		sortByColumn: Order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_Periods = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WCslPSaxU0lEyBGKXxMycSqVYnWil8BAXIN8IiMNTU7Ohgr5gQWMg9s3PK8mAigaCRU2AOLA0sagktQgqHgkWNwXiyNREmKBjTg5QwAyIQazYWAA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Period = _t, Order = _t, Interval = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Period", type text}, {"Order", Int64.Type}, {"Interval", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

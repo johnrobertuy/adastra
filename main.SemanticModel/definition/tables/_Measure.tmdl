@@ -31,6 +31,7 @@ table _Measure
 
 	/// Calculates the gross profit.
 	measure 'Gross Profit' = SUM(FactSales[SalesAmount]) - SUM(FactSales[TotalCost])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
 		lineageTag: c5810f6e-6f82-4bcf-8182-ac2e5d4c760d
 
 	/// Calculates the gross profit margin as a percentage.
@@ -71,6 +72,52 @@ table _Measure
 
 	measure 'Hires YTD' = CALCULATE(COUNTROWS(DimEmployee), YEAR(DimEmployee[HireDate]) = YEAR(TODAY()))
 		lineageTag: a9ddb840-f7be-4881-b90d-251d99b76bd9
+
+	/// Net Profit = Total Sales - Total Base Rate (adjust as needed to include discounts/expenses).
+	measure 'Net Profit' =
+			VAR NetSales = IF(NOT(ISBLANK([Total Sales])), [Total Sales], 0)
+			VAR Base = IF(NOT(ISBLANK([Total Base Rate])), [Total Base Rate], 0)
+			RETURN NetSales - Base
+		lineageTag: dab23607-1e95-4fa8-9883-58bec03c0d82
+
+	measure 0000_Blank = BLANK()
+		formatString: 0
+		lineageTag: 275d5b51-6635-4f75-ab4e-f25d76d31e43
+
+	measure 0001_Spacer = 1
+		formatString: 0
+		lineageTag: 4f567d6a-bd69-4c6c-ba9d-992e24dfcb8b
+
+	measure '0002_Max Date' = max(DimDate[Datekey])
+		formatString: General Date
+		lineageTag: 9703a459-0c9f-4374-8a9c-f307a4776515
+
+	measure '0003_Min Date' = CALCULATE(MIN(DimDate[Datekey]), ALL(DimDate[Datekey]))
+		formatString: General Date
+		lineageTag: f906150d-8177-4267-bfce-c78379b7275e
+
+	measure '0004_Selected Min Date' = ```
+			
+			VAR _period = SELECTEDVALUE(tbl_Periods[Period])
+			VAR _end = [0002_Max Date]
+			VAR _start = SWITCH(_period,
+			"Today", _end,
+			"WTD", _end-WEEKDAY(_end)+1,
+			"MTD", EOMONTH(_end,-1)+1,
+			"QTD", DATE (
+			    YEAR ( _end ),
+			    ROUNDUP ( DIVIDE ( MONTH ( _end ), 3 ), 0 ) * 3 - 2,
+			    1
+			),
+			"YTD", DATE(YEAR(_end),1,1),
+			[0003_Min Date]
+			)
+			RETURN
+			_end
+			
+			```
+		formatString: General Date
+		lineageTag: 314db52d-c610-4d85-bd54-f095dc1e1317
 
 	partition _Measure = m
 		mode: import

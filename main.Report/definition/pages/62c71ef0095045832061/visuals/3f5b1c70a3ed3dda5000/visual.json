@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "6c1dca8606b7d5750896",
+  "name": "3f5b1c70a3ed3dda5000",
   "position": {
-    "x": 1377.8073089700997,
-    "y": 149.90033222591362,
-    "z": 2000,
-    "height": 315.74750830564784,
-    "width": 542.19269102990029,
-    "tabOrder": 6
+    "x": 1118.5923753665688,
+    "y": 127.62463343108504,
+    "z": 4001,
+    "height": 472.96187683284455,
+    "width": 801.407624633431,
+    "tabOrder": 4001
   },
   "visual": {
     "visualType": "azureMap",
@@ -42,11 +42,11 @@
                       "Entity": "_Measure"
                     }
                   },
-                  "Property": "Gross Profit"
+                  "Property": "Gross Profit Margin"
                 }
               },
-              "queryRef": "_Measure.Gross Profit",
-              "nativeQueryRef": "Gross Profit"
+              "queryRef": "_Measure.Gross Profit Margin",
+              "nativeQueryRef": "Gross Profit Margin"
             }
           ]
         }
@@ -56,21 +56,14 @@
       "mapControls": [
         {
           "properties": {
-            "worldWrap": {
+            "defaultStyle": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'grayscale_dark'"
                 }
               }
             },
-            "showStylePicker": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "showNavigationControls": {
+            "showAdminDistrict2Borders": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -91,77 +84,31 @@
                 }
               }
             },
-            "showAdminDistrict2Borders": {
+            "showAdminDistrictBorders": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
             },
-            "defaultStyle": {
-              "expr": {
-                "Literal": {
-                  "Value": "'grayscale_dark'"
-                }
-              }
-            },
-            "showSelectionControl": {
+            "showStylePicker": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
-            }
-          }
-        }
-      ],
-      "categoryLabels": [
-        {
-          "properties": {
-            "show": {
+            },
+            "showNavigationControls": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
-            }
-          }
-        }
-      ],
-      "bubbleLayer": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
             },
-            "markerRangeType": {
+            "geocodingCulture": {
               "expr": {
                 "Literal": {
-                  "Value": "'auto'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "filledMap": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "mapTransparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "40L"
+                  "Value": "'en-US'"
                 }
               }
             }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "b6fbb1a935c4a30b730b",
   "position": {
-    "x": 78.139534883720927,
-    "y": 65.38205980066445,
+    "x": 63.333333333333329,
+    "y": 63.333333333333329,
     "z": 0,
-    "height": 1135.4152823920265,
-    "width": 1841.8604651162791,
-    "tabOrder": 8
+    "height": 1135.5555555555554,
+    "width": 1856.6666666666665,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "shape",
@@ -25,7 +25,7 @@
             "tabRoundCornerTopRight": {
               "expr": {
                 "Literal": {
-                  "Value": "5L"
+                  "Value": "2L"
                 }
               }
             }
@@ -84,10 +84,56 @@
           "selector": {
             "id": "default"
           }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.1
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
         }
       ]
     },
     "drillFilterOtherVisuals": true
   },
+  "isHidden": true,
   "howCreated": "InsertVisualButton"
 }

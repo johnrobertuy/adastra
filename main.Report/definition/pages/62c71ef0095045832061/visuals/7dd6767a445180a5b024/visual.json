@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "7dd6767a445180a5b024",
   "position": {
-    "x": 129.16943521594683,
-    "y": 149.90033222591362,
+    "x": 101.11111111111111,
+    "y": 171.11111111111111,
     "z": 1000,
-    "height": 382.72425249169436,
-    "width": 617.14285714285711,
-    "tabOrder": 5
+    "height": 452.22222222222223,
+    "width": 760,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",
@@ -23,11 +23,11 @@
                       "Entity": "DimDate"
                     }
                   },
-                  "Property": "Start of Month"
+                  "Property": "Start of Year"
                 }
               },
-              "queryRef": "DimDate.Start of Month",
-              "nativeQueryRef": "Start of Month",
+              "queryRef": "DimDate.Start of Year",
+              "nativeQueryRef": "Start of Year",
               "active": true
             }
           ]
@@ -82,6 +82,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimDate"
+                  }
+                },
+                "Property": "Start of Year"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -170,6 +188,32 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "responsive": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -185,6 +229,13 @@
                       "Percent": -0.1
                     }
                   }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 192,
+        "x": 3534,
         "y": 738
       },
       "nodes": [
@@ -433,6 +433,19 @@
           "nodeLineageTag": "97896c83-07e0-4430-a372-be44cf1cc756",
           "size": {
             "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 5069.545536359723,
+            "y": 957.24295742701361
+          },
+          "nodeIndex": "tbl_Periods",
+          "nodeLineageTag": "a13bf271-f2c0-4402-8e5c-38a38f44ca07",
+          "size": {
+            "height": 152,
             "width": 234
           },
           "zIndex": 0
