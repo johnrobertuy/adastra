@@ -1,0 +1,12 @@
+table DimDepartment
+	lineageTag: 97896c83-07e0-4430-a372-be44cf1cc756
+
+	column DepartmentName
+		lineageTag: 96683bc0-12b4-4b66-8a45-a5d2ee3c79d0
+		isNameInferred
+		sourceColumn: [DepartmentName]
+
+	partition DimDepartment = calculated
+		mode: import
+		source = SELECTCOLUMNS(DISTINCT(SELECTCOLUMNS(DimEmployee, "DepartmentName", DimEmployee[DepartmentName])), "DepartmentName", [DepartmentName])
+

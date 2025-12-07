@@ -1,0 +1,91 @@
+table DimProductSubcategory
+	lineageTag: 121c0a44-f0b2-4194-9df8-d0fa193e7c58
+
+	column ProductSubcategoryKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ab88b2aa-0752-413c-a3bb-16fbf4fc8598
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryLabel
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: 9f8d492e-e2c1-4136-a60f-2e27493decb2
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryName
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(50)
+		lineageTag: b2bf8fc7-040a-41b9-b5a8-ef55f98d72ec
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryDescription
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: e5bebabe-3b63-401b-89c9-0fe073cea54f
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryKey
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b264fd8e-05ac-451c-a5c2-1e43ac2a539f
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETLLoadID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3a8c2190-b502-4e61-a9b2-14dc5c2d66dd
+		summarizeBy: count
+		sourceColumn: ETLLoadID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 3393b9b7-94fa-4985-bfb0-d9c7994995d7
+		summarizeBy: none
+		sourceColumn: LoadDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdateDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 0c18496c-116b-48a1-90ca-bd16f7cf7f2d
+		summarizeBy: none
+		sourceColumn: UpdateDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProductSubcategory = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_DimProductSubcategory = Source{[Schema="dbo",Item="DimProductSubcategory"]}[Data]
+				in
+				    dbo_DimProductSubcategory
+

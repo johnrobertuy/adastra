@@ -133,3 +133,27 @@ table _Measure
 
 	annotation PBI_NavigationStepName = Navigation
 
+/// Year-over-year % for Total Sales.
+measure 'Total Sales YoY' =
+    DIVIDE(
+        [Total Sales] - CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR)),
+        CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR))
+    )
+    formatString: 0.00%;-0.00%;0.00%
+    lineageTag: 9f8b7c6a-5e4d-3c2b-1a0f-abcdef123456
+/// Year-over-year % for Total Sales.
+measure 'Total Sales YoY' =
+    DIVIDE(
+        [Total Sales] - CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR)),
+        CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR))
+    )
+    formatString: 0.00%;-0.00%;0.00%
+    lineageTag: 9f8b7c6a-5e4d-3c2b-1a0f-abcdef123456
+/// Year-over-year % for Total Sales.
+measure 'Total Sales YoY' =
+    DIVIDE(
+        [Total Sales] - CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR)),
+        CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR))
+    )
+    formatString: 0.00%;-0.00%;0.00%
+    lineageTag: 9f8b7c6a-5e4d-3c2b-1a0f-abcdef123456

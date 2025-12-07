@@ -1,0 +1,54 @@
+table V_OnlineSalesOrder
+	lineageTag: a9c4a918-a291-4e50-ae4b-7312dcf2ed72
+
+	column OrderNumber
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: 65d0f73a-1240-4bcd-bc60-bd5a6003b1ee
+		summarizeBy: none
+		sourceColumn: OrderNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: adae9856-5591-4300-b8e0-76644c272671
+		summarizeBy: count
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		sourceProviderType: nvarchar(100)
+		lineageTag: 1a6a4996-74d3-467c-89c9-8c54e6ef5ea9
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeGroup
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(8)
+		lineageTag: 027b4e32-bccf-4d8b-886f-25c9b07b8fc3
+		summarizeBy: none
+		sourceColumn: IncomeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition V_OnlineSalesOrder = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_V_OnlineSalesOrder = Source{[Schema="dbo",Item="V_OnlineSalesOrder"]}[Data]
+				in
+				    dbo_V_OnlineSalesOrder
+
+	annotation PBI_ResultType = Table
+

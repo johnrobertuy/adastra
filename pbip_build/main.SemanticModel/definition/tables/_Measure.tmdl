@@ -1,0 +1,159 @@
+table _Measure
+	lineageTag: 50963524-5653-49af-9ffa-282b326471f8
+
+	measure 'Count of Orders' = DISTINCTCOUNT(V_CustomerOrders[OrderNumber])
+		formatString: 0
+		lineageTag: 9a3b5254-863b-418e-b38b-c64e766534b9
+
+	/// Calculates the total sales amount.
+	measure 'Total Sales' = SUM(FactSales[SalesAmount])
+		lineageTag: b770ca62-a1e9-4ea5-9398-9241f2219925
+
+	/// Calculates the total quantity sold.
+	measure 'Total Quantity' = SUM(FactSales[SalesQuantity])
+		lineageTag: e0a73612-c6c1-4192-8974-3b5cb7e81f71
+
+	/// Calculates the average sales amount.
+	measure 'Average Sales' = AVERAGE(FactSales[SalesAmount])
+		lineageTag: 674e2ab7-5a63-49fd-82f0-9a46774c4441
+
+	/// Counts the number of sales transactions.
+	measure 'Sales Count' = COUNT(FactSales[SalesAmount])
+		lineageTag: 0a810359-0b13-4553-a72c-7d44059920a1
+
+	/// Finds the maximum sales amount.
+	measure 'Max Sales' = MAX(FactSales[SalesAmount])
+		lineageTag: e3458eff-bb83-4cfe-a031-23d498bf908e
+
+	/// Finds the minimum sales amount.
+	measure 'Min Sales' = MIN(FactSales[SalesAmount])
+		lineageTag: b0f37654-992c-4c53-9728-903df300c7ba
+
+	/// Calculates the gross profit.
+	measure 'Gross Profit' = SUM(FactSales[SalesAmount]) - SUM(FactSales[TotalCost])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c5810f6e-6f82-4bcf-8182-ac2e5d4c760d
+
+	/// Calculates the gross profit margin as a percentage.
+	measure 'Gross Profit Margin' = DIVIDE(SUM(FactSales[SalesAmount]) - SUM(FactSales[TotalCost]), SUM(FactSales[SalesAmount]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 305cd1c6-7ba3-4bb2-ae5a-92fa8f33395e
+
+	/// Calculates the net sales amount after returns.
+	measure 'Net Sales' = SUM(FactSales[SalesAmount]) - SUM(FactSales[ReturnAmount])
+		lineageTag: f53335a4-7467-4969-a90f-2b0976c48c46
+
+	/// Calculates the discount percentage.
+	measure 'Discount Percentage' = DIVIDE(SUM(FactSales[DiscountAmount]), SUM(FactSales[SalesAmount]))
+		lineageTag: ca2407a8-cd65-4841-bc86-843a62790d4e
+
+	/// Calculates the average unit price.
+	measure 'Average Unit Price' = AVERAGE(FactSales[UnitPrice])
+		lineageTag: 8c6ffddf-6ff7-4325-b076-8b6f24facc2a
+
+	/// Calculates the average unit cost.
+	measure 'Average Unit Cost' = AVERAGE(FactSales[UnitCost])
+		lineageTag: 66f2ad3f-9bc8-497b-b1ff-ff2dd7b0e1a2
+
+	measure 'Employee Count' = COUNTROWS(DimEmployee)
+		lineageTag: 2ae904fc-f9da-415b-a401-a16a991b4eaf
+
+	measure 'Current Employees' = CALCULATE(COUNTROWS(DimEmployee), DimEmployee[CurrentFlag] = TRUE())
+		lineageTag: 74d5a4e7-aa8d-4ceb-af3b-b1be2c6f2b2c
+
+	measure 'Total Base Rate' = SUM(DimEmployee[BaseRate])
+		lineageTag: bfc53303-076c-4b99-abe4-f29c77b378ee
+
+	measure 'Average Base Rate' = AVERAGE(DimEmployee[BaseRate])
+		lineageTag: 167d12f3-5a7d-4268-bfc1-cbc611314ddf
+
+	measure 'Sales Employees' = CALCULATE(COUNTROWS(DimEmployee), DimEmployee[SalesPersonFlag] = TRUE())
+		lineageTag: c7ab031f-7db7-45c7-9c76-dafe0a32a272
+
+	measure 'Hires YTD' = CALCULATE(COUNTROWS(DimEmployee), YEAR(DimEmployee[HireDate]) = YEAR(TODAY()))
+		lineageTag: a9ddb840-f7be-4881-b90d-251d99b76bd9
+
+	/// Net Profit = Total Sales - Total Base Rate (adjust as needed to include discounts/expenses).
+	measure 'Net Profit' =
+			VAR NetSales = IF(NOT(ISBLANK([Total Sales])), [Total Sales], 0)
+			VAR Base = IF(NOT(ISBLANK([Total Base Rate])), [Total Base Rate], 0)
+			RETURN NetSales - Base
+		lineageTag: dab23607-1e95-4fa8-9883-58bec03c0d82
+
+	measure 0000_Blank = BLANK()
+		formatString: 0
+		lineageTag: 275d5b51-6635-4f75-ab4e-f25d76d31e43
+
+	measure 0001_Spacer = 1
+		formatString: 0
+		lineageTag: 4f567d6a-bd69-4c6c-ba9d-992e24dfcb8b
+
+	measure '0002_Max Date' = max(DimDate[Datekey])
+		formatString: General Date
+		lineageTag: 9703a459-0c9f-4374-8a9c-f307a4776515
+
+	measure '0003_Min Date' = CALCULATE(MIN(DimDate[Datekey]), ALL(DimDate[Datekey]))
+		formatString: General Date
+		lineageTag: f906150d-8177-4267-bfce-c78379b7275e
+
+	measure '0004_Selected Min Date' = ```
+			
+			VAR _period = SELECTEDVALUE(tbl_Periods[Period])
+			VAR _end = [0002_Max Date]
+			VAR _start = SWITCH(_period,
+			"Today", _end,
+			"WTD", _end-WEEKDAY(_end)+1,
+			"MTD", EOMONTH(_end,-1)+1,
+			"QTD", DATE (
+			    YEAR ( _end ),
+			    ROUNDUP ( DIVIDE ( MONTH ( _end ), 3 ), 0 ) * 3 - 2,
+			    1
+			),
+			"YTD", DATE(YEAR(_end),1,1),
+			[0003_Min Date]
+			)
+			RETURN
+			_end
+			
+			```
+		formatString: General Date
+		lineageTag: 314db52d-c610-4d85-bd54-f095dc1e1317
+
+	partition _Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
+/// Year-over-year % for Total Sales.
+measure 'Total Sales YoY' =
+    DIVIDE(
+        [Total Sales] - CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR)),
+        CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR))
+    )
+    formatString: 0.00%;-0.00%;0.00%
+    lineageTag: 9f8b7c6a-5e4d-3c2b-1a0f-abcdef123456
+/// Year-over-year % for Total Sales.
+measure 'Total Sales YoY' =
+    DIVIDE(
+        [Total Sales] - CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR)),
+        CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR))
+    )
+    formatString: 0.00%;-0.00%;0.00%
+    lineageTag: 9f8b7c6a-5e4d-3c2b-1a0f-abcdef123456
+/// Year-over-year % for Total Sales.
+measure 'Total Sales YoY' =
+    DIVIDE(
+        [Total Sales] - CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR)),
+        CALCULATE([Total Sales], DATEADD(DimDate[Datekey], -1, YEAR))
+    )
+    formatString: 0.00%;-0.00%;0.00%
+    lineageTag: 9f8b7c6a-5e4d-3c2b-1a0f-abcdef123456

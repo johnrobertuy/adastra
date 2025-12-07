@@ -1,0 +1,366 @@
+table DimDate
+	lineageTag: aca4a59d-ff17-4f35-8fa8-4e2a48b5dbce
+
+	column Datekey
+		dataType: dateTime
+		isNullable: false
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: ad24fe03-d206-4d45-9dcc-a95e4497178a
+		summarizeBy: none
+		sourceColumn: Datekey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullDateLabel
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: 795d1b4d-461e-4d97-8162-d0397736c346
+		summarizeBy: none
+		sourceColumn: FullDateLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateDescription
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: 19725597-a72f-47a6-b712-e08f530f4850
+		summarizeBy: none
+		sourceColumn: DateDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarYear
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2f42cd42-0329-43f2-a507-646041f6f507
+		summarizeBy: sum
+		sourceColumn: CalendarYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarYearLabel
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: 46d5d959-b661-452d-a8b3-49124c716fe9
+		summarizeBy: none
+		sourceColumn: CalendarYearLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarHalfYear
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e03394c0-d51a-4c91-8b74-9438ba399b01
+		summarizeBy: sum
+		sourceColumn: CalendarHalfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarHalfYearLabel
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: c4878322-a545-4a89-b2cb-353c9081fab5
+		summarizeBy: none
+		sourceColumn: CalendarHalfYearLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarQuarter
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 13ed1140-7827-4af7-8680-34e4b5ecf8b2
+		summarizeBy: sum
+		sourceColumn: CalendarQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarQuarterLabel
+		dataType: string
+		sourceProviderType: nvarchar(20)
+		lineageTag: 552d150d-26ba-4a74-a59c-95715398bee3
+		summarizeBy: none
+		sourceColumn: CalendarQuarterLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarMonth
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 7858e11d-8e74-464e-8899-c9520c651c81
+		summarizeBy: sum
+		sourceColumn: CalendarMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarMonthLabel
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: 91468f37-26f0-4d2b-924d-91b086668384
+		summarizeBy: none
+		sourceColumn: CalendarMonthLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarWeek
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 1cb9ad2b-ce5c-4805-a57a-9150eec42743
+		summarizeBy: sum
+		sourceColumn: CalendarWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarWeekLabel
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: 7c76f528-2767-4b63-b549-6a03d8d1b4cc
+		summarizeBy: none
+		sourceColumn: CalendarWeekLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarDayOfWeek
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 343c062e-4ed5-4b54-a74c-fb4359f35389
+		summarizeBy: sum
+		sourceColumn: CalendarDayOfWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarDayOfWeekLabel
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(10)
+		lineageTag: ec315a6b-6dc1-4cc5-a387-e1a3c1645414
+		summarizeBy: none
+		sourceColumn: CalendarDayOfWeekLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 537d25d1-864c-470b-bf0d-13d5a7a42546
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYearLabel
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: 94593204-4479-4050-9958-5de1da894f59
+		summarizeBy: none
+		sourceColumn: FiscalYearLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalHalfYear
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b0b9d110-9503-48cc-8ef0-00862120f584
+		summarizeBy: sum
+		sourceColumn: FiscalHalfYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalHalfYearLabel
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: 28ccd926-e3c4-4f9e-a5d3-5ef6b1c90a59
+		summarizeBy: none
+		sourceColumn: FiscalHalfYearLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQuarter
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d90e5755-f9c1-44be-b527-9c20d0edc01e
+		summarizeBy: sum
+		sourceColumn: FiscalQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQuarterLabel
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: bd6a7ed8-d878-4361-80dc-46bfef18f220
+		summarizeBy: none
+		sourceColumn: FiscalQuarterLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonth
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e125d76c-8c8b-4a54-b904-ca01b2f91d2f
+		summarizeBy: sum
+		sourceColumn: FiscalMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonthLabel
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: 51730bf4-b58a-4c86-9691-002f5718245f
+		summarizeBy: none
+		sourceColumn: FiscalMonthLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWorkDay
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: abe577e4-36ae-47d4-9004-0a704af77f28
+		summarizeBy: none
+		sourceColumn: IsWorkDay
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHoliday
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 90fbd949-c1b8-454d-b6bd-d19d71799c57
+		summarizeBy: sum
+		sourceColumn: IsHoliday
+
+		annotation SummarizationSetBy = Automatic
+
+	column HolidayName
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(20)
+		lineageTag: b8232ebf-eb8d-4f56-a7ef-8c09d519f01f
+		summarizeBy: none
+		sourceColumn: HolidayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column EuropeSeason
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: 114d1423-8882-40df-ada8-dedf4063c388
+		summarizeBy: none
+		sourceColumn: EuropeSeason
+
+		annotation SummarizationSetBy = Automatic
+
+	column NorthAmericaSeason
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: a61a4c98-b144-4cea-ad70-80c9831c89e7
+		summarizeBy: none
+		sourceColumn: NorthAmericaSeason
+
+		annotation SummarizationSetBy = Automatic
+
+	column AsiaSeason
+		dataType: string
+		sourceProviderType: nvarchar(50)
+		lineageTag: ef6352e8-97a9-4c34-b4e3-9b1b8daa3153
+		summarizeBy: none
+		sourceColumn: AsiaSeason
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month-Year Label' =
+			
+			LEFT(DimDate[CalendarMonthLabel],3) & "-"& DimDate[CalendarYear]
+		lineageTag: 15449457-c93e-49e8-95fc-d9e7ba88fb14
+		summarizeBy: none
+		sortByColumn: CalendarMonth
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Month' = DATE(YEAR(DimDate[Datekey]), MONTH(DimDate[Datekey]),1)
+		formatString: General Date
+		lineageTag: e5387c21-cde2-495c-b657-fe980fbe000c
+		summarizeBy: none
+		sortByColumn: CalendarMonth
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Week' = DimDate[Datekey]-WEEKDAY(DimDate[Datekey],2)+1
+		formatString: General Date
+		lineageTag: 67ba9337-808d-4244-89cd-0e2368817b23
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Quarter' = ```
+			
+			DATE(
+			    YEAR(DimDate[Datekey]),
+			    SWITCH(
+			        TRUE(),
+			        MONTH(DimDate[Datekey]) <= 3, 1,   -- Q1 → January
+			        MONTH(DimDate[Datekey]) <= 6, 4,   -- Q2 → April
+			        MONTH(DimDate[Datekey]) <= 9, 7,   -- Q3 → July
+			        10                             -- Q4 → October
+			    ),
+			    1
+			)
+			
+			```
+		formatString: General Date
+		lineageTag: 7925af12-165d-4a36-8785-2eaf3b6e6b89
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of Year' = DATE(YEAR(DimDate[Datekey]),1,1)
+		formatString: General Date
+		lineageTag: 90b6db85-f79a-48ee-b640-366dc35707dc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_DimDate = Source{[Schema="dbo",Item="DimDate"]}[Data]
+				in
+				    dbo_DimDate
+

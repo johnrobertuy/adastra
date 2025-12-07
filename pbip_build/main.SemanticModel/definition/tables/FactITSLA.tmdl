@@ -1,0 +1,130 @@
+table FactITSLA
+	lineageTag: 9c2e1d8f-48ab-44fd-a299-a7dcc2be5c22
+
+	column ITSLAkey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2bf07fed-baea-4192-80f2-dba6564f557e
+		summarizeBy: sum
+		sourceColumn: ITSLAkey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: dateTime
+		isNullable: false
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: d728cb45-3315-463e-ae47-579d01777249
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: e9328e85-c648-420c-ab7f-cd59db482d98
+		summarizeBy: count
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column MachineKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d4645c09-c95a-406a-96e0-08fe29f93a0b
+		summarizeBy: none
+		sourceColumn: MachineKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutageKey
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a1de156e-6dd7-414e-8c21-ef1dfad7fd3b
+		summarizeBy: none
+		sourceColumn: OutageKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutageStartTime
+		dataType: dateTime
+		isNullable: false
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 30d2287d-bcfa-417c-9cbe-d49135273a01
+		summarizeBy: none
+		sourceColumn: OutageStartTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutageEndTime
+		dataType: dateTime
+		isNullable: false
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 1613da93-c6e1-4146-852e-9dc959f9ffd4
+		summarizeBy: none
+		sourceColumn: OutageEndTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column DownTime
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d7d6bcda-9584-40db-9d23-9fab10fdab33
+		summarizeBy: sum
+		sourceColumn: DownTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETLLoadID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 360159b7-423e-4ef2-9c86-89f291d22d3f
+		summarizeBy: count
+		sourceColumn: ETLLoadID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 54276e0d-8116-45f9-beea-1ee5a92ff4ca
+		summarizeBy: none
+		sourceColumn: LoadDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column UpdateDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: cef0d8c4-a8f1-4cdd-9c59-2f901fa5f368
+		summarizeBy: none
+		sourceColumn: UpdateDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactITSLA = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_FactITSLA = Source{[Schema="dbo",Item="FactITSLA"]}[Data]
+				in
+				    dbo_FactITSLA
+

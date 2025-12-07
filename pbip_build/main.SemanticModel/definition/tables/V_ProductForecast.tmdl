@@ -1,0 +1,67 @@
+table V_ProductForecast
+	lineageTag: ee378caf-5198-4983-8d03-7df5e62e320a
+
+	column CalendarMonth
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 9596d10e-9142-4ee7-a0a7-fd77a0c198db
+		summarizeBy: sum
+		sourceColumn: CalendarMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportDate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		lineageTag: 5dcfd510-f269-42e5-bc2f-22fe02092728
+		summarizeBy: none
+		sourceColumn: ReportDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryName
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(30)
+		lineageTag: 1644d4bb-69ee-4bf6-a90d-922f4a972881
+		summarizeBy: none
+		sourceColumn: ProductCategoryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesQuantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3fcab085-f33e-4c65-8c90-42a0db87cdc9
+		summarizeBy: sum
+		sourceColumn: SalesQuantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesAmount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		sourceProviderType: money
+		lineageTag: e733ab89-6c03-4d04-88cc-1c3186a8bae1
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition V_ProductForecast = m
+		mode: directQuery
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-A0Q6JUG\SQLEXPRESS", "ContosoRetailDW"),
+				    dbo_V_ProductForecast = Source{[Schema="dbo",Item="V_ProductForecast"]}[Data]
+				in
+				    dbo_V_ProductForecast
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,51 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["V_Customer","V_CustomerOrders","V_CustomerPromotion","V_OnlineSalesOrder","V_OnlineSalesOrderDetail","V_ProductForecast","_Measure","DimAccount","DimChannel","DimCurrency","DimCustomer","DimDate","DimEmployee","DimEntity","DimGeography","DimMachine","DimOutage","DimProduct","DimProductCategory","DimProductSubcategory","DimPromotion","DimSalesTerritory","DimScenario","DimStore","FactExchangeRate","FactInventory","FactITMachine","FactITSLA","FactOnlineSales","FactSales","FactSalesQuota","FactStrategyPlan","tbl_Periods"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table V_Customer
+ref table V_CustomerOrders
+ref table V_CustomerPromotion
+ref table V_OnlineSalesOrder
+ref table V_OnlineSalesOrderDetail
+ref table V_ProductForecast
+ref table _Measure
+ref table DimAccount
+ref table DimChannel
+ref table DimCurrency
+ref table DimCustomer
+ref table DimDate
+ref table DimEmployee
+ref table DimEntity
+ref table DimGeography
+ref table DimMachine
+ref table DimOutage
+ref table DimProduct
+ref table DimProductCategory
+ref table DimProductSubcategory
+ref table DimPromotion
+ref table DimSalesTerritory
+ref table DimScenario
+ref table DimStore
+ref table FactExchangeRate
+ref table FactInventory
+ref table FactITMachine
+ref table FactITSLA
+ref table FactOnlineSales
+ref table FactSales
+ref table FactSalesQuota
+ref table FactStrategyPlan
+ref table DimDepartment
+ref table tbl_Periods
+
+ref cultureInfo en-US
+
